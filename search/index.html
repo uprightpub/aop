@@ -1,0 +1,5 @@
+---
+layout: default
+title: Search
+---
+<h1>Search publications</h1><p id="status"></p><div id="results"></div><script>const q=new URLSearchParams(location.search).get('q')||'';document.getElementById('q').value=q;fetch({{ '/search.json' | relative_url | jsonify }}).then(r=>r.json()).then(ds=>{const m=ds.filter(d=>q.toLowerCase().split(/\s+/).every(t=>JSON.stringify(d).toLowerCase().includes(t)));document.getElementById('status').textContent=m.length+' results';for(const d of m){const p=document.createElement('p'),a=document.createElement('a');a.href=d.url;a.textContent=d.title;p.append(a);document.getElementById('results').append(p)}}).catch(()=>document.getElementById('status').textContent='Search unavailable');</script>

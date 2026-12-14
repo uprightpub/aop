@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% assign docs = site.pages | concat: site.papers | concat: site.volumes | concat: site.books | concat: site.chapters %}{% assign first = true %}{% for d in docs %}{% if d.title %}{% unless first %},{% endunless %}{"title":{{ d.title | jsonify }},"url":{{ d.url | relative_url | jsonify }},"content":{{ d.content | strip_html | jsonify }},"authors":{{ d.authors | jsonify }},"abstract":{{ d.abstract | jsonify }},"keywords":{{ d.keywords | jsonify }},"doi":{{ d.doi | jsonify }}}{% assign first = false %}{% endif %}{% endfor %}]
