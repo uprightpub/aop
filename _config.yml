@@ -1,0 +1,14 @@
+title: American Observer Press
+url: https://uprightpub.github.io
+baseurl: /aop
+markdown: kramdown
+collections:
+  papers:
+    output: true
+  volumes:
+    output: true
+  chapters:
+    output: true
+  books:
+    output: true
+exclude: [README.md]
