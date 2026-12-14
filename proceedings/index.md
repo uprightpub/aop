@@ -54,3 +54,9 @@ Conference organizers may propose a proceedings volume. Proposals should identif
 ## Discoverability and preservation
 
 Published papers are intended to have individual landing pages, bibliographic metadata, downloadable full text and citation information. DOI links will be displayed only after registration. Inclusion in external indexing or preservation services is not guaranteed.
+
+<section aria-label="Interested in Proceedings Publishing with AOP?" style="margin:2rem 0;padding:clamp(1rem,4vw,2rem);text-align:center;background:#faf6f7;border:1px solid #e4d6dc;border-radius:8px;overflow-wrap:anywhere;">
+  <h2 style="color:#800040;margin:0 0 .75rem;">Interested in Proceedings Publishing with AOP?</h2>
+  <p style="margin:0 auto 1.25rem;max-width:680px;">Contact <a href="mailto:info@americanobserver.press">info@americanobserver.press</a> for conference proceedings publishing proposals, submission requirements, and further information.</p>
+  <a href="mailto:info@americanobserver.press" style="display:inline-block;background:#800040;color:#fff;padding:.75rem 1.25rem;border-radius:5px;font-weight:600;text-decoration:none;">Contact the Publisher</a>
+</section>
