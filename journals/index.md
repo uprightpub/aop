@@ -16,5 +16,5 @@ title: Journals
 <section aria-label="Interested in Publishing with AOP?" style="margin:2rem 0;padding:clamp(1rem,4vw,2rem);text-align:center;background:#faf6f7;border:1px solid #e4d6dc;border-radius:8px;overflow-wrap:anywhere;">
   <h2 style="color:#800040;margin:0 0 .75rem;">Interested in Publishing with AOP?</h2>
   <p style="margin:0 auto 1.25rem;max-width:680px;">Submit your manuscript for consideration in one of our academic journals.</p>
-  <a href="https://form.jotform.com/252436777536468" style="display:inline-block;background:#800040;color:#fff;padding:.75rem 1.25rem;border-radius:5px;font-weight:600;text-decoration:none;">Submit Your Manuscript</a>
+  <a href="https://form.jotform.com/252436777536468" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#800040;color:#fff;padding:.75rem 1.25rem;border-radius:5px;font-weight:600;text-decoration:none;">Submit Your Manuscript</a>
 </section>
