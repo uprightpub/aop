@@ -1,4 +1,11 @@
 ---
 layout: default
 ---
-<h1>{{ page.title }}</h1><p>Volume {{ page.volume }} · {{ page.conference }}</p>{{ content }}<h2>Table of contents</h2>{% assign papers = site.papers | where: 'volume', page.volume %}{% for p in papers %}<p><a href="{{ p.url | relative_url }}">{{ p.title }}</a></p>{% endfor %}
+<p class="breadcrumb"><a href="{{ '/proceedings/' | relative_url }}">AOP Proceedings</a> / Volume {{ page.volume }}</p>
+<h1>{{ page.title | escape }}</h1>
+<dl class="publication-meta"><dt>Series</dt><dd>AOP Proceedings</dd><dt>Volume</dt><dd>{{ page.volume }}</dd>{% if page.conference %}<dt>Conference</dt><dd>{{ page.conference | escape }}</dd>{% endif %}{% if page.conference_dates %}<dt>Conference dates</dt><dd>{{ page.conference_dates | escape }}</dd>{% endif %}{% if page.venue %}<dt>Venue</dt><dd>{{ page.venue | escape }}</dd>{% endif %}{% if page.editors %}<dt>Editors</dt><dd>{{ page.editors | join: ', ' | escape }}</dd>{% endif %}{% if page.date %}<dt>Publication date</dt><dd>{{ page.date | date: '%d %B %Y' }}</dd>{% endif %}{% if page.issn %}<dt>ISSN</dt><dd>{{ page.issn }}</dd>{% endif %}{% if page.doi %}<dt>DOI</dt><dd><a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a></dd>{% endif %}</dl>
+{{ content }}
+{% if page.pdf %}<p><a class="action" href="{{ page.pdf | relative_url }}">Download full volume</a></p>{% endif %}
+<h2>Table of contents</h2>
+{% assign papers = site.papers | where: 'volume', page.volume | sort: 'article_number' %}
+{% for p in papers %}<article class="archive-entry"><small>Article {{ p.article_number }}</small><h3><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3><p>{% for a in p.authors %}{{ a.name | escape }}{% unless forloop.last %}; {% endunless %}{% endfor %}</p>{% if p.pdf %}<a href="{{ p.pdf | relative_url }}">PDF</a>{% endif %}</article>{% else %}<p>No papers listed.</p>{% endfor %}

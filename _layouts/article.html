@@ -1,4 +1,13 @@
 ---
 layout: default
 ---
-<h1>{{ page.title }}</h1>{% for a in page.authors %}<p>{{ a.name | escape }} · {{ a.affiliation | escape }} {% if a.orcid %}<a href="https://orcid.org/{{ a.orcid }}">ORCID</a>{% endif %}</p>{% endfor %}<p>{{ page.date | date: '%d %B %Y' }}</p>{% if page.doi %}<a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a>{% endif %}{% if page.pdf %}<p><a href="{{ page.pdf | relative_url }}">Full text PDF</a></p>{% endif %}<h2>Abstract</h2><p>{{ page.abstract | escape }}</p><p>Keywords: {{ page.keywords | join: '; ' }}</p>{{ content }}<h2>How to cite (APA 7)</h2><p id="citation">{{ page.apa_citation | escape }}</p><button onclick="navigator.clipboard.writeText(document.getElementById('citation').textContent)">Copy citation</button>
+<p class="breadcrumb">{% if page.collection == 'papers' %}<a href="{{ '/proceedings/' | relative_url }}">AOP Proceedings</a>{% if page.volume_url %} / <a href="{{ page.volume_url | relative_url }}">Volume {{ page.volume }}</a>{% endif %}{% else %}<a href="{{ '/chapters/' | relative_url }}">Books &amp; Chapters</a>{% endif %}</p>
+<small>{% if page.collection == 'papers' %}Conference paper{% else %}Book chapter{% endif %}</small>
+<h1>{{ page.title | escape }}</h1>
+<div class="article-authors">{% for a in page.authors %}<p><strong>{{ a.name | escape }}</strong> · {{ a.affiliation | escape }} {% if a.orcid %}<a href="https://orcid.org/{{ a.orcid }}">ORCID</a>{% endif %}</p>{% endfor %}</div>
+<dl class="publication-meta">{% if page.date %}<dt>Published</dt><dd>{{ page.date | date: '%d %B %Y' }}</dd>{% endif %}{% if page.conference %}<dt>Conference</dt><dd>{{ page.conference | escape }}</dd>{% endif %}{% if page.volume %}<dt>Volume</dt><dd>{{ page.volume }}</dd>{% endif %}{% if page.article_number %}<dt>Article number</dt><dd>{{ page.article_number }}</dd>{% endif %}{% if page.pages %}<dt>Pages</dt><dd>{{ page.pages }}</dd>{% endif %}{% if page.doi %}<dt>DOI</dt><dd><a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a></dd>{% endif %}</dl>
+{% if page.pdf %}<p><a class="action" href="{{ page.pdf | relative_url }}">Download full text PDF</a></p>{% endif %}
+<h2>Abstract</h2><p>{{ page.abstract | escape }}</p><p><strong>Keywords:</strong> {{ page.keywords | join: '; ' | escape }}</p>
+{{ content }}
+{% if page.apa_citation %}<h2>How to cite (APA 7)</h2><div class="citation-box"><p id="citation">{{ page.apa_citation | escape }}</p><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('citation').textContent)">Copy citation</button></div>{% endif %}
+{% if page.license_url and page.license %}<h2>License</h2><p><a href="{{ page.license_url | escape }}">{{ page.license | escape }}</a></p>{% endif %}
