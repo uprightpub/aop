@@ -31,7 +31,7 @@ Our mission is to support the dissemination of scholarly research, interdiscipli
 
 AOP aims to support editorial independence, appropriate peer review, research integrity, transparent publication practices and the discoverability of scholarly work. Publication-specific requirements are provided through the relevant publication website or publishing agreement.
 
-[Read our publishing policies]({{ '/policies/' | relative_url }}).
+[Read our publishing policies]({{ '/policies/' | relative_url }}) · [Governance & Compliance]({{ '/governance-compliance/' | relative_url }}).
 
 ## External Profiles & Records
 
