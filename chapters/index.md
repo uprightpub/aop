@@ -10,7 +10,7 @@ description: Scholarly books, edited volumes, book chapters and publishing propo
 
 American Observer Press welcomes proposals for scholarly books and edited collections across academic disciplines.
 
-[Browse catalogue](#book-catalogue){: .action} · [Contact the publisher]({{ '/contact/' | relative_url }})
+[Browse catalogue](#book-catalogue){: .action} · [Contact the publisher]({{ '/about/' | relative_url }}#contact)
 </div>
 
 <div class="publication-meta" markdown="1">
@@ -40,4 +40,4 @@ Authors and volume editors may submit a publishing inquiry outlining the propose
 
 Proposals are subject to editorial assessment and a publishing agreement. ISBN and DOI registration may be arranged where applicable and subject to eligibility; identifiers will be displayed only after assignment or registration.
 
-[Publishing policies]({{ '/policies/' | relative_url }}) · [Submit a publishing inquiry]({{ '/contact/' | relative_url }})
+[Publishing policies]({{ '/policies/' | relative_url }}) · [Submit a publishing inquiry]({{ '/about/' | relative_url }}#contact)
