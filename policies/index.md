@@ -57,4 +57,4 @@ DOI registration arrangements remain pending. DOI, ISSN and ISBN identifiers sho
 
 For publication-specific policies, consult the relevant [journal website]({{ '/journals/' | relative_url }}), [proceedings information]({{ '/proceedings/' | relative_url }}) or [books and chapters page]({{ '/chapters/' | relative_url }}).
 
-[Contact the publisher]({{ '/contact/' | relative_url }}) for policy inquiries.
+[Contact the publisher]({{ '/about/' | relative_url }}#contact) for policy inquiries.
