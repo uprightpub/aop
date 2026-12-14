@@ -47,7 +47,8 @@ Publicly available organizational records and publisher profiles:
 
 These external records are provided for reference and do not constitute academic indexing or accreditation.
 
-## Contact information
+## Contact & Editorial Office
+{: #contact}
 
 American Observer Press  
 27 Emerson Avenue, Floral Park, NY 11001, USA
@@ -55,4 +56,4 @@ American Observer Press
 **Email:** [info@americanobserver.press](mailto:info@americanobserver.press)  
 **Telephone:** [+1 929 636 6063](tel:+19296366063)
 
-[Contact the publisher]({{ '/contact/' | relative_url }}).
+For publishing inquiries, conference proposals and editorial matters, please email the Editorial Office.
