@@ -23,4 +23,4 @@ description: American Observer Press is an independent scholarly publisher based
 
 <h2>Publish with us</h2>
 <p>Authors can consult the relevant journal website for manuscript submissions. Conference organizers, book editors and institutions are invited to contact the press about publication proposals.</p>
-<p><a href="{{ '/proceedings/for-organizers/' | relative_url }}">Conference organizers</a> · <a href="{{ '/contact/' | relative_url }}">Publishing inquiries</a></p>
+<p><a href="{{ '/proceedings/for-organizers/' | relative_url }}">Conference organizers</a> · <a href="{{ '/about/' | relative_url }}#contact">Publishing inquiries</a></p>
