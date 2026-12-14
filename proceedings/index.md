@@ -31,8 +31,9 @@ description: Conference proceedings series, volume archive and information for c
 .aop-proc-meta dt {font-weight:700}
 .aop-proc-meta dt::after {content:": "}
 .aop-proc-meta dd {font-weight:400}
-.aop-proc-framework {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.5rem;align-items:center;margin:0 0 1.25rem}
-.aop-proc-framework figure {margin:0 auto;max-width:680px;width:100%}
+.aop-proc-framework {display:block;margin:0 0 1.25rem}
+.aop-proc-framework > p {margin:0 0 1.25rem}
+.aop-proc-framework figure {margin:0 auto;max-width:750px;width:100%}
 .aop-proc-framework img {display:block;width:100%;height:auto}
 .aop-proc-framework figcaption {font-size:.8rem;line-height:1.4;margin-top:.4rem;color:#62565c}
 .aop-proc-framework ul {padding-left:1.2rem;margin:.5rem 0}
@@ -54,15 +55,7 @@ description: Conference proceedings series, volume archive and information for c
 <h2 id="publishing-framework">Publishing framework</h2>
 
 <div class="aop-proc-framework">
-  <div>
-    <p>AOP welcomes conference proceedings proposals in the following subject areas:</p>
-    <ul>
-      <li>Engineering and technology</li>
-      <li>AI and digital innovation</li>
-      <li>Business and economics</li>
-      <li>Education and social sciences</li>
-    </ul>
-  </div>
+  <p>AOP welcomes conference proceedings proposals in four broad subject areas: <strong>Engineering and Technology, AI and Digital Innovation, Business and Economics, and Education and Social Sciences.</strong></p>
   <figure>
     <img src="{{ '/assets/proceedings-framework.webp' | relative_url }}" alt="AOP conference proceedings publishing framework: subject areas, proposed publishing services and editorial workflow" width="1536" height="1024" loading="lazy" decoding="async">
     <figcaption>Services are subject to publishing agreement and eligibility.</figcaption>
