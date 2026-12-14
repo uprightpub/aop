@@ -2,10 +2,4 @@
 layout: default
 title: Journals
 ---
-# Journals
-- [American Digits](https://americandigits.com/)
-- [Silicon Valley Tech Review](https://siliconvalley.onl/)
-- [Robotics Xplore](https://roboticsxplore.com/)
-- [NEXG AI Review of America](https://nexgaireview.com/)
-- [American Journal of Trade and Policy](https://ajtp.us/)
-- [Engineering International](https://ei.observer/)
+<h1>Journals</h1><p>Browse the AOP journal portfolio. Each journal maintains its own website and publication archive.</p><div class="journal-grid"><article class="journal"><div class="journal-mark" aria-hidden="true">ADJ</div><div><small>Computing and digital technologies</small><h2><a href="https://americandigits.com/">American Digits: Journal of Computing and Digital Technologies</a></h2><a href="https://americandigits.com/">Journal website →</a></div></article><article class="journal"><div class="journal-mark" aria-hidden="true">RX</div><div><small>Robotics</small><h2><a href="https://roboticsxplore.com/">Robotics Xplore</a></h2><a href="https://roboticsxplore.com/">Journal website →</a></div></article><article class="journal"><div class="journal-mark" aria-hidden="true">SVT</div><div><small>Technology</small><h2><a href="https://siliconvalley.onl/">Silicon Valley Tech Review</a></h2><a href="https://siliconvalley.onl/">Journal website →</a></div></article><article class="journal"><div class="journal-mark" aria-hidden="true">NAR</div><div><small>Artificial intelligence</small><h2><a href="https://nexgaireview.com/">NEXG AI Review of America</a></h2><a href="https://nexgaireview.com/">Journal website →</a></div></article><article class="journal"><div class="journal-mark" aria-hidden="true">EI</div><div><small>Engineering</small><h2><a href="https://ei.observer/">Engineering International</a></h2><a href="https://ei.observer/">Journal website →</a></div></article><article class="journal"><div class="journal-mark" aria-hidden="true">AJo</div><div><small>Trade and public policy</small><h2><a href="https://ajtp.us/">American Journal of Trade and Policy</a></h2><a href="https://ajtp.us/">Journal website →</a></div></article></div>

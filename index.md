@@ -1,12 +1,5 @@
 ---
 layout: default
-title: American Observer Press
+title: Home
 ---
-# American Observer Press
-Scholarly publishing across journals, conference proceedings and books.
-
-- [Journals](journals/)
-- [AOP Proceedings](proceedings/)
-- [Books & Chapters](chapters/)
-
-Explore our publication archives and publishing policies.
+<section class="hero"><small>INDEPENDENT SCHOLARLY PUBLISHING</small><h1>Research across disciplines.</h1><p>American Observer Press supports scholarly communication in technology, business, engineering and public policy.</p><a class="action" href="{{ '/journals/' | relative_url }}">Explore publications</a></section><h2>Our publications</h2><div class="grid"><section class="panel"><h2><a href="{{ '/journals/' | relative_url }}">Journals</a></h2><p>Explore our six journal websites.</p></section><section class="panel"><h2><a href="{{ '/proceedings/' | relative_url }}">AOP Proceedings</a></h2><p>Conference proceedings and volume archives.</p></section><section class="panel"><h2><a href="{{ '/chapters/' | relative_url }}">Books & Chapters</a></h2><p>Scholarly books and individual chapters.</p></section></div><h2>Publishing with AOP</h2><p>Explore our <a href="{{ '/policies/' | relative_url }}">publishing policies</a> or contact the press for information about publication opportunities.</p>
