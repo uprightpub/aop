@@ -1,10 +1,7 @@
 ---
-layout: default
+layout: null
 title: Contact
+sitemap: false
 ---
-# Contact the press
-For publishing inquiries and conference proposals, email [info@americanobserver.press](mailto:info@americanobserver.press).
-
-27 Emerson Avenue, Floral Park, NY 11001, USA
-
-Telephone: [+1 929 636 6063](tel:+19296366063)
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact | American Observer Press</title><meta http-equiv="refresh" content="0; url={{ '/about/' | relative_url }}#contact"><link rel="canonical" href="{{ '/about/' | absolute_url }}"><meta name="robots" content="noindex,follow"></head><body><p>Contact information has moved to <a href="{{ '/about/' | relative_url }}#contact">About: Contact &amp; Editorial Office</a>.</p></body></html>
