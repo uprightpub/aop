@@ -33,6 +33,20 @@ AOP aims to support editorial independence, appropriate peer review, research in
 
 [Read our publishing policies]({{ '/policies/' | relative_url }}).
 
+## External Profiles & Records
+
+Publicly available organizational records and publisher profiles:
+
+| External profile | Description |
+| --- | --- |
+| [Wikidata](https://www.wikidata.org/wiki/Q139995171) | Organization record (Q139995171) |
+| [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:American_Observer_Press_logo.png) | Publisher logo record |
+| [PublishersGlobal](https://www.publishersglobal.com/directory/publisher-profile/23536) | Publisher directory |
+| [Manta](https://www.manta.com/c/m1xdkwk/american-observer-press) | Business directory profile |
+| [Academia.edu](https://independent.academia.edu/aopress) | Academic networking profile |
+
+These external records are provided for reference and do not constitute academic indexing or accreditation.
+
 ## Contact information
 
 American Observer Press  
