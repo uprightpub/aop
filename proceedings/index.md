@@ -3,32 +3,14 @@ layout: default
 title: AOP Proceedings
 description: Conference proceedings series, volume archive and information for conference organizers.
 ---
-<div class="hero" markdown="1">
-<small>CONFERENCE PROCEEDINGS SERIES</small>
-# AOP Proceedings
-A scholarly publication series for research presented at academic conferences.
-
-[Browse volumes](#volume-archive){: .action} · [For conference organizers](for-organizers/)
-</div>
-
-<style>
-.aop-proc-meta {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1.5rem;margin:0;padding:1rem 1.25rem;background:#faf7f8;border:1px solid #e4d6dc;border-radius:8px}
-.aop-proc-meta div {min-width:0}
-.aop-proc-meta dt {font-size:.82rem;color:#62565c;font-weight:500}
-.aop-proc-meta dd {margin:0;font-weight:600;overflow-wrap:anywhere}
-.aop-proc-framework {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.5rem;align-items:center;margin:0 0 1.25rem}
-.aop-proc-framework figure {margin:0 auto;max-width:680px;width:100%}
-.aop-proc-framework img {display:block;width:100%;height:auto}
-.aop-proc-framework figcaption {font-size:.8rem;line-height:1.4;margin-top:.4rem;color:#62565c}
-.aop-proc-framework ul {padding-left:1.2rem;margin:.5rem 0}
-.aop-proc-framework li {margin:.25rem 0}
-@media(max-width:700px){.aop-proc-framework {grid-template-columns:1fr;gap:.75rem}}
-@media(max-width:480px){.aop-proc-meta {grid-template-columns:1fr;gap:.55rem;padding:.85rem}}
-</style>
-
-## Publication information
-
-<dl class="aop-proc-meta">
+<div class="hero aop-proc-hero">
+  <div class="aop-proc-intro">
+    <small>CONFERENCE PROCEEDINGS SERIES</small>
+    <h1>AOP Proceedings</h1>
+    <p>A scholarly publication series for research presented at academic conferences.</p>
+    <p><a class="action" href="#volume-archive">Browse volumes</a> · <a href="{{ '/proceedings/for-organizers/' | relative_url }}">For conference organizers</a></p>
+  </div>
+  <dl class="aop-proc-meta">
   <div><dt>Publisher</dt><dd>American Observer Press</dd></div>
   <div><dt>Publication format</dt><dd>Online</dd></div>
   <div><dt>Language</dt><dd>English</dd></div>
@@ -37,6 +19,27 @@ A scholarly publication series for research presented at academic conferences.
   <div><dt>Access model</dt><dd>Open access (planned)</dd></div>
   <div><dt>First volume</dt><dd>Planned for 2027</dd></div>
 </dl>
+</div>
+
+<style>
+.hero.aop-proc-hero {display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:center;padding:clamp(1.25rem,4vw,3rem)}
+.aop-proc-intro {min-width:0}
+.aop-proc-intro p:last-child {margin-bottom:0}
+.aop-proc-meta {margin:0;padding:0;line-height:1.55;font-size:.95rem}
+.aop-proc-meta div {margin:.12rem 0;overflow-wrap:anywhere}
+.aop-proc-meta dt,.aop-proc-meta dd {display:inline;margin:0}
+.aop-proc-meta dt {font-weight:700}
+.aop-proc-meta dt::after {content:": "}
+.aop-proc-meta dd {font-weight:400}
+.aop-proc-framework {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1.5rem;align-items:center;margin:0 0 1.25rem}
+.aop-proc-framework figure {margin:0 auto;max-width:680px;width:100%}
+.aop-proc-framework img {display:block;width:100%;height:auto}
+.aop-proc-framework figcaption {font-size:.8rem;line-height:1.4;margin-top:.4rem;color:#62565c}
+.aop-proc-framework ul {padding-left:1.2rem;margin:.5rem 0}
+.aop-proc-framework li {margin:.25rem 0}
+@media(max-width:700px){.aop-proc-framework {grid-template-columns:1fr;gap:.75rem}}
+@media(max-width:800px){.hero.aop-proc-hero {grid-template-columns:1fr;gap:1rem}.aop-proc-meta {border-top:1px solid #d6dce1;padding-top:1rem}}
+</style>
 
 ## Publishing framework
 
