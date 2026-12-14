@@ -33,6 +33,22 @@ AOP aims to support editorial independence, appropriate peer review, research in
 
 [Read our publishing policies]({{ '/policies/' | relative_url }}) · [Governance & Compliance]({{ '/governance-compliance/' | relative_url }}).
 
+## Leadership & Publishing Team
+
+### Leadership
+
+American Observer Press is led by **Nicholas Richardson**, a software engineer with expertise in technology, publishing systems, and digital platforms. His leadership focuses on digital publishing infrastructure, operational development, and accessible scholarly communication.
+
+### Publishing Team
+
+Our team works collaboratively to support scholarly publishing, editorial operations, and the global dissemination of research across academic disciplines. The publisher's operational team is distinct from the independent editorial boards of its journals.
+
+### Join Our Team
+
+We welcome expressions of interest from qualified academics, editors, reviewers, and publishing professionals who share our commitment to research integrity and scholarly communication.
+
+<a href="mailto:info@americanobserver.press?subject=Expression%20of%20Interest%20-%20AOP%20Team" style="display:inline-block;background:#800040;color:#fff;padding:.75rem 1.25rem;border-radius:5px;font-weight:600;text-decoration:none;">Express Your Interest</a>
+
 ## External Profiles & Records
 
 Publicly available organizational records and publisher profiles:
