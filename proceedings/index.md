@@ -49,7 +49,7 @@ No volumes have been published yet.
 
 Conference organizers may propose a proceedings volume. Proposals should identify the organizing institution, conference scope, editorial committee, peer-review process and anticipated publication schedule. Publication is subject to editorial assessment and agreement.
 
-[Information for organizers](for-organizers/) · [Publishing policies]({{ '/policies/' | relative_url }}) · [Contact the publisher]({{ '/contact/' | relative_url }})
+[Information for organizers](for-organizers/) · [Publishing policies]({{ '/policies/' | relative_url }}) · [Contact the publisher]({{ '/about/' | relative_url }}#contact)
 
 ## Discoverability and preservation
 
