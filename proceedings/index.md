@@ -13,11 +13,22 @@ A scholarly publication series for research presented at academic conferences.
 
 <div class="publication-meta" markdown="1">
 **Publisher:** American Observer Press  
+**Publication Format:** Online  
+**Language:** English  
 **Online ISSN:** Application pending  
 **Frequency:** Irregular  
 **Access model:** Open access (planned)  
 **First volume:** Planned for 2027
 </div>
+
+## Publishing framework
+
+AOP welcomes conference proceedings proposals in engineering and technology, AI and digital innovation, business and economics, and education and social sciences.
+
+<figure style="margin: 1.25rem 0 2rem;">
+  <img src="{{ '/assets/proceedings-framework.webp' | relative_url }}" alt="AOP conference proceedings publishing framework: subject areas, proposed publishing services and editorial workflow" width="1536" height="1024" style="display:block;max-width:100%;height:auto;" loading="lazy" decoding="async">
+  <figcaption>Conference proceedings publishing framework. Services are subject to publishing agreement and eligibility.</figcaption>
+</figure>
 
 ## Volume archive
 {: #volume-archive}
