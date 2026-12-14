@@ -1,4 +1,4 @@
 ---
 layout: null
 ---
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{% assign docs = site.pages | concat: site.papers | concat: site.volumes | concat: site.books | concat: site.chapters %}{% for d in docs %}{% if d.title and d.url != '/search/' %}<url><loc>{{ d.url | absolute_url | xml_escape }}</loc></url>{% endif %}{% endfor %}</urlset>
+<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{% assign docs = site.pages | concat: site.papers | concat: site.volumes | concat: site.books | concat: site.chapters %}{% for d in docs %}{% if d.title and d.sitemap != false and d.url != '/search/' and d.url != '/search/index.html' %}<url><loc>{{ d.url | absolute_url | xml_escape }}</loc></url>{% endif %}{% endfor %}</urlset>
