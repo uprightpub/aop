@@ -11,3 +11,20 @@ layout: default
 {{ content }}
 {% if page.apa_citation %}<h2>How to cite (APA 7)</h2><div class="citation-box"><p id="citation">{{ page.apa_citation | escape }}</p><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('citation').textContent)">Copy citation</button></div>{% endif %}
 {% if page.license_url and page.license %}<h2>License</h2><p><a href="{{ page.license_url | escape }}">{{ page.license | escape }}</a></p>{% endif %}
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":{{ page.title | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"author":[{% for a in page.authors %}{"@type":"Person","name":{{ a.name | jsonify }}{% if a.affiliation %},"affiliation":{"@type":"Organization","name":{{ a.affiliation | jsonify }}}{% endif %}{% if a.orcid %},"sameAs":{{ a.orcid | prepend: 'https://orcid.org/' | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}],"publisher":{"@type":"Organization","name":"American Observer Press"}{% if page.date %},"datePublished":{{ page.date | date: '%Y-%m-%d' | jsonify }}{% endif %}{% if page.abstract %},"abstract":{{ page.abstract | jsonify }}{% endif %}{% if page.doi %},"identifier":{{ page.doi | jsonify }}{% endif %}{% if page.license_url %},"license":{{ page.license_url | jsonify }}{% endif %}}
+</script>
+<h2>Export citation</h2>
+<p><button type="button" id="bib-export">BibTeX</button> <button type="button" id="ris-export">RIS</button></p>
+<script>
+(function(){
+const d={title:{{ page.title | jsonify }},authors:{{ page.authors | jsonify }},year:{{ page.date | date: '%Y' | jsonify }},doi:{{ page.doi | jsonify }},url:{{ page.url | absolute_url | jsonify }},volume:{{ page.volume | jsonify }},pages:{{ page.pages | jsonify }},conference:{{ page.conference | jsonify }},paper:{{ page.collection | jsonify }}==='papers'};
+const names=(d.authors||[]).map(a=>a.name);
+const clean=s=>String(s??'').replace(/[\r\n]+/g,' ');
+const bib=s=>clean(s).replace(/[{}]/g,'');
+function save(content,ext){const u=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='aop-citation.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+document.getElementById('bib-export').onclick=()=>{const fields={title:d.title,author:names.join(' and '),year:d.year,publisher:'American Observer Press',booktitle:d.conference,volume:d.volume,pages:d.pages,doi:d.doi,url:d.url};save('@'+(d.paper?'inproceedings':'incollection')+'{aop'+d.year+',\n'+Object.entries(fields).filter(([k,v])=>v).map(([k,v])=>'  '+k+' = {'+bib(v)+'}').join(',\n')+'\n}\n','bib');};
+document.getElementById('ris-export').onclick=()=>save(['TY  - '+(d.paper?'CPAPER':'CHAP'),'TI  - '+clean(d.title),...names.map(n=>'AU  - '+clean(n)),'PY  - '+clean(d.year),'PB  - American Observer Press',...(d.conference?['T2  - '+clean(d.conference)]:[]),...(d.volume?['VL  - '+clean(d.volume)]:[]),...(d.doi?['DO  - '+clean(d.doi)]:[]),'UR  - '+d.url,'ER  - ',''].join('\r\n'),'ris');
+})();
+</script>
