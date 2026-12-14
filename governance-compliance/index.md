@@ -110,4 +110,4 @@ New York, United States
 
 For institutional partnerships, editorial inquiries or compliance-related matters, please direct communications to the Editorial Office.
 
-[Publishing Policies]({{ '/policies/' | relative_url }}) · [About AOP]({{ '/about/' | relative_url }}) · [Contact]({{ '/contact/' | relative_url }})
+[Publishing Policies]({{ '/policies/' | relative_url }}) · [About AOP]({{ '/about/' | relative_url }}) · [Contact]({{ '/about/' | relative_url }}#contact)
