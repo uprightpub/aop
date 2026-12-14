@@ -1,6 +1,6 @@
 title: American Observer Press
-url: https://uprightpub.github.io
-baseurl: /aop
+url: https://americanobserver.press
+baseurl: ""
 markdown: kramdown
 collections:
   papers:
