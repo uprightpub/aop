@@ -45,7 +45,7 @@ function render(){
 for(const {d} of matches.slice(shown,shown+25)){
 const a=document.createElement('article');a.className='aop-result';
 append('div',[labels[d.type]||'Publication',d.journal,getYear(d)].filter(Boolean).join(' · '),a,'aop-meta');
-const h=append('h2','',a);try{const u=new URL(d.url,location.origin);if(!['http:','https:'].includes(u.protocol))throw Error();const link=append('a',d.title,h);link.href=u.href;}catch(e){h.textContent=d.title;}
+const h=append('h2','',a);try{const u=new URL(d.url,location.origin);if(!['http:','https:'].includes(u.protocol))throw Error();const link=append('a',d.title,h);link.href=u.href;if(u.origin!==location.origin){link.target='_blank';link.rel='noopener noreferrer';}}catch(e){h.textContent=d.title;}
 if(d.authors&&flatten(d.authors))append('p',flatten(d.authors),a,'aop-meta');
 if(d.abstract||d.content){const s=flatten(d.abstract||d.content);if(s)append('p',s.slice(0,300)+(s.length>300?'…':''),a);}
 if(d.doi)append('p','DOI: '+flatten(d.doi),a,'aop-meta');
