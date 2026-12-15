@@ -1,0 +1,37 @@
+name: Refresh scholarly search
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: scholarly-search
+  cancel-in-progress: false
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Harvest public metadata
+        id: harvest
+        continue-on-error: true
+        run: python3 scripts/harvest_journals.py
+      - name: Save successful journal snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/journal-index
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh journal metadata"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            gh api --method POST repos/${{ github.repository }}/pages/builds
+          fi
+      - name: Report incomplete harvest
+        if: steps.harvest.outcome == 'failure'
+        run: exit 1
