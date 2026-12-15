@@ -1,41 +1,71 @@
 ---
 layout: default
-title: Search
-description: Search AOP publications and website pages by title, author, keyword or DOI.
+title: Scholarly Search
+description: Search AOP journal articles, proceedings, books, chapters and website pages.
 ---
-<h1>Search publications and pages</h1>
-<p>Search by title, author, keyword or DOI. For articles hosted on individual journal websites, visit the <a href="{{ '/journals/' | relative_url }}">journal portfolio</a>.</p>
-<p id="status" role="status" aria-live="polite"></p>
-<div id="results"></div>
+<h1>AOP Scholarly Search</h1>
+<p>Discover research across our publishing portfolio and explore website content.</p>
+<style>
+.aop-search{border:1px solid #ddd;border-radius:12px;padding:1rem;margin:1rem 0}.aop-search input,.aop-search select{width:100%;box-sizing:border-box;padding:.65rem;border:1px solid #aaa;border-radius:6px;background:#fff;color:#222;font:inherit}.aop-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}.aop-filters label{display:block;font-size:.9rem}.aop-search button,#more-results{padding:.65rem 1rem;border:0;border-radius:6px;background:#800040;color:white;cursor:pointer}.aop-result{padding:1rem 0;border-bottom:1px solid #ddd}.aop-result h2{font-size:1.15rem;margin:.35rem 0}.aop-result p{margin:.35rem 0}.aop-meta{font-size:.9rem;color:#555}
+</style>
+<form id="scholarly-form" class="aop-search" role="search">
+<label for="scholarly-q">Search articles, authors, keywords, DOI or website content</label>
+<input id="scholarly-q" type="search" name="q" placeholder="Enter a search term">
+<div class="aop-filters">
+<label>Content type<select id="scholarly-type"><option value="">All content types</option><option value="journal">Journal articles</option><option value="papers">Proceedings papers</option><option value="volumes">Proceedings volumes</option><option value="books">Books</option><option value="chapters">Book chapters</option><option value="pages">Website pages</option></select></label>
+<label>Journal<select id="scholarly-journal"><option value="">All journals</option></select></label>
+<label>Publication year<select id="scholarly-year"><option value="">All years</option></select></label>
+</div>
+<button type="submit">Search</button>
+</form>
+<p id="search-status" role="status" aria-live="polite">Loading search index…</p>
+<div id="search-results"></div>
+<button id="more-results" type="button" hidden>Show more results</button>
 <script>
 (async function(){
- const q=(new URLSearchParams(location.search).get('q')||'').trim();
- const field=document.getElementById('q'),status=document.getElementById('status'),results=document.getElementById('results');
- if(field)field.value=q;
- if(!q){status.textContent='Enter a search term above to begin.';return;}
- status.textContent='Searching…';
- const norm=s=>String(s??'').toLowerCase();
- const terms=norm(q).split(/\s+/);
- const types={papers:'Article',volumes:'Proceedings volume',books:'Book',chapters:'Book chapter',pages:'Website page'};
- try{
- const response=await fetch({{ '/search.json' | relative_url | jsonify }});
- if(!response.ok)throw Error('Search index unavailable');
- const data=await response.json();
- const matches=data.map(d=>{
- const title=norm(d.title),meta=norm(JSON.stringify([d.authors,d.keywords,d.doi,d.abstract])),body=norm(d.content);
- if(!terms.every(t=>(title+' '+meta+' '+body).includes(t)))return null;
- return {d,score:terms.reduce((s,t)=>s+(title.includes(t)?8:0)+(meta.includes(t)?4:0)+(body.includes(t)?1:0),0)};
- }).filter(Boolean).sort((a,b)=>b.score-a.score||a.d.title.localeCompare(b.d.title));
- status.textContent=matches.length+' result'+(matches.length===1?'':'s')+' for “'+q+'”';
- if(!matches.length){const p=document.createElement('p');p.textContent='Try a shorter keyword, author surname or a different search term.';results.append(p);}
- for(const {d} of matches){
- const article=document.createElement('article');article.className='archive-entry';
- const type=document.createElement('small');type.textContent=types[d.type]||'Publication';
- const h=document.createElement('h2'),a=document.createElement('a');a.href=d.url;a.textContent=d.title;h.append(a);article.append(type,h);
- if(d.abstract){const p=document.createElement('p');p.textContent=String(d.abstract).replace(/<[^>]*>/g,'').slice(0,240);article.append(p);}
- if(d.doi){const p=document.createElement('p');p.textContent='DOI: '+d.doi;article.append(p);}
- results.append(article);
- }
- }catch(e){status.textContent='Search is temporarily unavailable. Please try again later.';}
+const $=id=>document.getElementById(id), q=$('scholarly-q'), type=$('scholarly-type'), journal=$('scholarly-journal'), year=$('scholarly-year'), status=$('search-status'), results=$('search-results'), more=$('more-results');
+const labels={journal:'Journal article',papers:'Proceedings paper',volumes:'Proceedings volume',books:'Book',chapters:'Book chapter',pages:'Website page'};
+const sources=['ad','rx','svtr','nexg','ei','ajtp'];
+const base={{ '/assets/journal-index/' | relative_url | jsonify }};
+const urls=[{{ '/search.json' | relative_url | jsonify }},...sources.map(s=>base+s+'.json')];
+const clean=v=>String(v??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const flatten=v=>Array.isArray(v)?v.map(flatten).join('; '):v&&typeof v==='object'?(v.name||[v.given,v.family].filter(Boolean).join(' ')||Object.values(v).map(flatten).join(' ')):clean(v);
+const norm=v=>flatten(v).toLowerCase();
+const getYear=d=>d.type==='pages'?'':(String(d.date||'').match(/^\d{4}/)||[])[0]||'';
+const params=new URLSearchParams(location.search);q.value=params.get('q')||'';const header=$('q');if(header)header.value=q.value;
+const fetched=await Promise.allSettled(urls.map(async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);const d=await r.json();if(!Array.isArray(d))throw Error(u);return d;}));
+const failed=fetched.filter(r=>r.status==='rejected').length;
+const data=fetched.flatMap(r=>r.status==='fulfilled'?r.value:[]).filter(d=>d&&d.title&&d.url);
+function options(el,values){for(const v of values){const o=document.createElement('option');o.value=v;o.textContent=v;el.append(o);}}
+options(journal,[...new Set(data.map(d=>d.journal).filter(Boolean))].sort());
+options(year,[...new Set(data.map(getYear).filter(Boolean))].sort().reverse());
+let matches=[],shown=0;
+function append(tag,value,parent,cls){const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;parent.append(e);return e;}
+function render(){
+for(const {d} of matches.slice(shown,shown+25)){
+const a=document.createElement('article');a.className='aop-result';
+append('div',[labels[d.type]||'Publication',d.journal,getYear(d)].filter(Boolean).join(' · '),a,'aop-meta');
+const h=append('h2','',a);try{const u=new URL(d.url,location.origin);if(!['http:','https:'].includes(u.protocol))throw Error();const link=append('a',d.title,h);link.href=u.href;}catch(e){h.textContent=d.title;}
+if(d.authors&&flatten(d.authors))append('p',flatten(d.authors),a,'aop-meta');
+if(d.abstract||d.content){const s=flatten(d.abstract||d.content);if(s)append('p',s.slice(0,300)+(s.length>300?'…':''),a);}
+if(d.doi)append('p','DOI: '+flatten(d.doi),a,'aop-meta');
+results.append(a);
+}
+shown=Math.min(shown+25,matches.length);more.hidden=shown>=matches.length;
+}
+function search(){
+const terms=norm(q.value).split(/\s+/).filter(Boolean);
+matches=data.filter(d=>(!type.value||d.type===type.value)&&(!journal.value||d.journal===journal.value)&&(!year.value||getYear(d)===year.value)).map(d=>{
+const t=norm(d.title),m=norm([d.authors,d.keywords,d.doi,d.abstract,d.journal,d.source,d.issn,d.date]),b=norm(d.content);
+if(!terms.every(x=>(t+' '+m+' '+b).includes(x)))return null;
+return {d,score:terms.reduce((s,x)=>s+(t.includes(x)?8:0)+(m.includes(x)?4:0)+(b.includes(x)?1:0),0)};
+}).filter(Boolean).sort((a,b)=>b.score-a.score||String(b.d.date||'').localeCompare(String(a.d.date||''))||String(a.d.title).localeCompare(String(b.d.title)));
+results.replaceChildren();shown=0;
+status.textContent=matches.length+' result'+(matches.length===1?'':'s')+' found'+(failed?' · '+failed+' search source(s) unavailable; results may be incomplete.':'');
+render();
+}
+$('scholarly-form').addEventListener('submit',e=>{e.preventDefault();const u=new URL(location.href);if(q.value.trim())u.searchParams.set('q',q.value.trim());else u.searchParams.delete('q');history.replaceState(null,'',u);search();});
+for(const el of [type,journal,year])el.addEventListener('change',()=>{if(el===journal&&journal.value)type.value='journal';if(el===type&&type.value!=='journal'&&type.value)journal.value='';search();});
+more.addEventListener('click',render);search();
 })();
 </script>
